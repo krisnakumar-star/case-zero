@@ -1,0 +1,38 @@
+﻿00:02.500  blend            | Read blend: "C:\Projects\case-zero\assets\environments\blackwood-mansion\Blackwood_Mansion.blend"
+
+========== ROOM MESH INSPECTION ==========
+
+OBJECT: Great Hall
+Vertices: 8
+Edges: 12
+Faces: 6
+Boundary edges: 0
+Non-manifold edges: 0
+Materials: ['Black Limestone']
+World location: (0.0, 0.0, 7.0)
+Dimensions: (22.0, 16.0, 14.0)
+
+OBJECT: Wing
+Vertices: 8
+Edges: 12
+Faces: 6
+Boundary edges: 0
+Non-manifold edges: 0
+Materials: ['Weathered Wing Stone']
+World location: (-18.0, 0.0, 5.0)
+Dimensions: (14.0, 14.0, 10.0)
+
+OBJECT: Wing.001
+Vertices: 8
+Edges: 12
+Faces: 6
+Boundary edges: 0
+Non-manifold edges: 0
+Materials: ['Weathered Wing Stone']
+World location: (18.0, 0.0, 5.0)
+Dimensions: (14.0, 14.0, 10.0)
+
+========== END ==========
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

@@ -1,0 +1,148 @@
+﻿00:02.625  blend            | Read blend: "C:\Projects\case-zero\assets\environments\blackwood-mansion\Blackwood_Mansion.blend"
+
+========== SCENE INSPECTION ==========
+
+COLLECTION: 01 - Palace Architecture | OBJECTS: 22
+  Great Hall [MESH]
+  Great Hall Roof Gable Wall [MESH]
+  Great Hall Roof Slate Slab [MESH]
+  Great Hall Roof Slate Slab.001 [MESH]
+  Great Hall Roof Ridge Cap [MESH]
+  Great Hall Roof Ridge Spike [MESH]
+  Great Hall Roof Ridge Spike.001 [MESH]
+  Great Hall Roof Ridge Spike.002 [MESH]
+  Great Hall Roof Ridge Spike.003 [MESH]
+  Great Hall Roof Ridge Spike.004 [MESH]
+  Great Hall Roof Ridge Spike.005 [MESH]
+  Porch [MESH]
+  Porch Roof Gable Wall [MESH]
+  Porch Roof Slate Slab [MESH]
+  Porch Roof Slate Slab.001 [MESH]
+
+COLLECTION: 02 - Towers and Spires | OBJECTS: 117
+  Outer Tower Shaft [MESH]
+  Outer Tower Band [MESH]
+  Outer Tower Band.001 [MESH]
+  Outer Tower Corbel Taper [MESH]
+  Outer Tower Corbel [MESH]
+  Outer Tower Spire [MESH]
+  Outer Tower Spire Rib [MESH]
+  Outer Tower Spire Rib.001 [MESH]
+  Outer Tower Spire Rib.002 [MESH]
+  Outer Tower Spire Rib.003 [MESH]
+  Outer Tower Spire Rib.004 [MESH]
+  Outer Tower Spire Rib.005 [MESH]
+  Outer Tower Spire Rib.006 [MESH]
+  Outer Tower Spire Rib.007 [MESH]
+  Outer Tower Finial [MESH]
+
+COLLECTION: 03 - Gothic Details and Gargoyles | OBJECTS: 211
+  Gable Pinnacle [MESH]
+  Gable Pinnacle.001 [MESH]
+  Chimney [MESH]
+  Chimney Cap [MESH]
+  Chimney Embers [MESH]
+  Chimney.001 [MESH]
+  Chimney Cap.001 [MESH]
+  Chimney Embers.001 [MESH]
+  Porch Buttress [MESH]
+  Buttress Cap [MESH]
+  Porch Buttress.001 [MESH]
+  Buttress Cap.001 [MESH]
+  Portal Arch Outer [MESH]
+  Portal Arch Mid [MESH]
+  Great Doors [MESH]
+
+COLLECTION: 04 - Windows and Glow | OBJECTS: 281
+  Eye Iris Disc [MESH]
+  Eye Outer Ring [MESH]
+  Eye Inner Ring [MESH]
+  Eye Spoke [MESH]
+  Eye Spoke.001 [MESH]
+  Eye Spoke.002 [MESH]
+  Eye Spoke.003 [MESH]
+  Eye Spoke.004 [MESH]
+  Eye Spoke.005 [MESH]
+  Eye Pupil [MESH]
+  Eye Thorn [MESH]
+  Eye Thorn.001 [MESH]
+  Eye Thorn.002 [MESH]
+  Eye Thorn.003 [MESH]
+  Eye Thorn.004 [MESH]
+
+COLLECTION: 05 - Estate Grounds | OBJECTS: 652
+  Estate Ground [MESH]
+  Stone Terrace [MESH]
+  Terrace Step 1 [MESH]
+  Terrace Step 2 [MESH]
+  Terrace Step 3 [MESH]
+  Terrace Step 4 [MESH]
+  Terrace Step 5 [MESH]
+  Path Stone [MESH]
+  Path Stone.001 [MESH]
+  Path Stone.002 [MESH]
+  Path Stone.003 [MESH]
+  Path Stone.004 [MESH]
+  Path Stone.005 [MESH]
+  Path Stone.006 [MESH]
+  Path Stone.007 [MESH]
+
+COLLECTION: 06 - Dead Trees and Graveyard | OBJECTS: 91
+  Front Fence L Skull Cranium [MESH]
+  Front Fence L Skull Jaw [MESH]
+  Front Fence L Skull Socket [MESH]
+  Front Fence L Skull Eye Glow [MESH]
+  Front Fence L Skull Socket.001 [MESH]
+  Front Fence L Skull Eye Glow.001 [MESH]
+  Front Fence L Skull Cranium.001 [MESH]
+  Front Fence L Skull Jaw.001 [MESH]
+  Front Fence L Skull Socket.002 [MESH]
+  Front Fence L Skull Eye Glow.002 [MESH]
+  Front Fence L Skull Socket.003 [MESH]
+  Front Fence L Skull Eye Glow.003 [MESH]
+  Front Fence R Skull Cranium [MESH]
+  Front Fence R Skull Jaw [MESH]
+  Front Fence R Skull Socket [MESH]
+
+COLLECTION: 07 - Atmosphere and Creatures | OBJECTS: 54
+  Watcher Cloak [MESH]
+  Watcher Head [MESH]
+  Watcher Arm [MESH]
+  Watcher Eye [MESH]
+  Watcher Arm.001 [MESH]
+  Watcher Eye.001 [MESH]
+  Grave Wisp [MESH]
+  Grave Wisp.001 [MESH]
+  Grave Wisp.002 [MESH]
+  Grave Wisp.003 [MESH]
+  Grave Wisp.004 [MESH]
+  Grave Wisp.005 [MESH]
+  Grave Wisp.006 [MESH]
+  Grave Wisp.007 [MESH]
+  Grave Wisp.008 [MESH]
+
+COLLECTION: 08 - Lights and Cameras | OBJECTS: 21
+  Moonlight [LIGHT]
+  Cold Front Fill [LIGHT]
+  Violet Rim [LIGHT]
+  Lightning Flash [LIGHT]
+  Door Red Glow Light [LIGHT]
+  Eye Glow Light [LIGHT]
+  Clock Light [LIGHT]
+  Tower Red Light [LIGHT]
+  Brazier Light [LIGHT]
+  Torch Light [LIGHT]
+  Gate Lantern Light [LIGHT]
+  Brazier Light.001 [LIGHT]
+  Torch Light.001 [LIGHT]
+  Gate Lantern Light.001 [LIGHT]
+  Wisp Light [LIGHT]
+
+========== TOTALS ==========
+Objects: 1449
+Meshes: 1428
+Cameras: 3
+Lights: 17
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

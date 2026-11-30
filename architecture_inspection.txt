@@ -1,0 +1,151 @@
+﻿00:02.282  blend            | Read blend: "C:\Projects\case-zero\assets\environments\blackwood-mansion\Blackwood_Mansion.blend"
+
+========== ARCHITECTURE OBJECTS ==========
+
+--- 01 - Palace Architecture ---
+Great Hall | X:-11.0 to 11.0 | Y:-8.0 to 8.0 | Z:0.0 to 14.0
+Great Hall Roof Gable Wall | X:-11.0 to 11.0 | Y:-8.0 to 8.0 | Z:14.0 to 24.0
+Great Hall Roof Slate Slab | X:0.0 to 12.0 | Y:-8.9 to 8.9 | Z:13.4 to 24.4
+Great Hall Roof Slate Slab.001 | X:-12.0 to -0.0 | Y:-8.9 to 8.9 | Z:13.4 to 24.4
+Great Hall Roof Ridge Cap | X:-0.3 to 0.3 | Y:-8.9 to 8.9 | Z:23.9 to 24.4
+Great Hall Roof Ridge Spike | X:-0.1 to 0.1 | Y:-6.8 to -6.5 | Z:24.4 to 25.5
+Great Hall Roof Ridge Spike.001 | X:-0.1 to 0.1 | Y:-4.2 to -3.8 | Z:24.4 to 25.5
+Great Hall Roof Ridge Spike.002 | X:-0.1 to 0.1 | Y:-1.5 to -1.2 | Z:24.4 to 25.5
+Great Hall Roof Ridge Spike.003 | X:-0.1 to 0.1 | Y:1.2 to 1.5 | Z:24.4 to 25.5
+Great Hall Roof Ridge Spike.004 | X:-0.1 to 0.1 | Y:3.8 to 4.2 | Z:24.4 to 25.5
+Great Hall Roof Ridge Spike.005 | X:-0.1 to 0.1 | Y:6.5 to 6.8 | Z:24.4 to 25.5
+Porch | X:-4.8 to 4.8 | Y:-12.1 to -7.9 | Z:0.0 to 9.0
+Porch Roof Gable Wall | X:-4.8 to 4.8 | Y:-12.1 to -7.9 | Z:9.0 to 13.2
+Porch Roof Slate Slab | X:0.0 to 5.5 | Y:-13.0 to -7.0 | Z:8.6 to 13.5
+Porch Roof Slate Slab.001 | X:-5.5 to -0.0 | Y:-13.0 to -7.0 | Z:8.6 to 13.5
+Porch Roof Ridge Cap | X:-0.3 to 0.3 | Y:-13.0 to -7.0 | Z:13.1 to 13.6
+Porch Roof Ridge Spike | X:-0.1 to 0.1 | Y:-11.2 to -10.9 | Z:13.6 to 14.7
+Porch Roof Ridge Spike.001 | X:-0.1 to 0.1 | Y:-9.1 to -8.8 | Z:13.6 to 14.7
+Wing | X:-25.0 to -11.0 | Y:-7.0 to 7.0 | Z:0.0 to 10.0
+Wing Roof Slab | X:-25.4 to -10.6 | Y:-7.4 to 7.4 | Z:10.0 to 10.6
+Wing.001 | X:11.0 to 25.0 | Y:-7.0 to 7.0 | Z:0.0 to 10.0
+Wing Roof Slab.001 | X:10.6 to 25.4 | Y:-7.4 to 7.4 | Z:10.0 to 10.6
+
+--- 02 - Towers and Spires ---
+Outer Tower Shaft | X:-28.2 to -21.8 | Y:-10.2 to -3.8 | Z:-2.0 to 18.0
+Outer Tower Band | X:-28.5 to -21.5 | Y:-10.5 to -3.5 | Z:6.1 to 6.5
+Outer Tower Band.001 | X:-28.5 to -21.5 | Y:-10.5 to -3.5 | Z:12.4 to 12.8
+Outer Tower Corbel Taper | X:-28.9 to -21.1 | Y:-10.9 to -3.1 | Z:17.4 to 18.0
+Outer Tower Corbel | X:-28.9 to -21.1 | Y:-10.9 to -3.1 | Z:17.8 to 18.7
+Outer Tower Spire | X:-28.9 to -21.1 | Y:-10.9 to -3.1 | Z:18.6 to 28.6
+Outer Tower Spire Rib | X:-25.1 to -21.0 | Y:-7.1 to -6.9 | Z:18.7 to 28.7
+Outer Tower Spire Rib.001 | X:-25.1 to -22.1 | Y:-7.1 to -4.1 | Z:18.7 to 28.7
+Outer Tower Spire Rib.002 | X:-25.1 to -24.9 | Y:-7.1 to -3.0 | Z:18.7 to 28.7
+Outer Tower Spire Rib.003 | X:-27.9 to -24.9 | Y:-7.1 to -4.1 | Z:18.7 to 28.7
+Outer Tower Spire Rib.004 | X:-29.0 to -24.9 | Y:-7.1 to -6.9 | Z:18.7 to 28.7
+Outer Tower Spire Rib.005 | X:-27.9 to -24.9 | Y:-9.9 to -6.9 | Z:18.7 to 28.7
+Outer Tower Spire Rib.006 | X:-25.1 to -24.9 | Y:-11.0 to -6.9 | Z:18.7 to 28.7
+Outer Tower Spire Rib.007 | X:-25.1 to -22.1 | Y:-9.9 to -6.9 | Z:18.7 to 28.7
+Outer Tower Finial | X:-25.1 to -24.9 | Y:-7.1 to -6.9 | Z:28.7 to 31.2
+Rear Tower Shaft | X:-28.0 to -22.0 | Y:4.0 to 10.0 | Z:-2.0 to 16.0
+Rear Tower Band | X:-28.3 to -21.7 | Y:3.7 to 10.3 | Z:5.4 to 5.8
+Rear Tower Band.001 | X:-28.3 to -21.7 | Y:3.7 to 10.3 | Z:11.0 to 11.4
+Rear Tower Corbel Taper | X:-28.7 to -21.3 | Y:3.3 to 10.7 | Z:15.4 to 16.0
+Rear Tower Corbel | X:-28.7 to -21.3 | Y:3.3 to 10.7 | Z:15.8 to 16.7
+Rear Tower Spire | X:-28.7 to -21.3 | Y:3.3 to 10.7 | Z:16.6 to 25.6
+Rear Tower Spire Rib | X:-25.1 to -21.2 | Y:6.9 to 7.1 | Z:16.7 to 25.7
+Rear Tower Spire Rib.001 | X:-25.1 to -22.3 | Y:6.9 to 9.7 | Z:16.7 to 25.7
+Rear Tower Spire Rib.002 | X:-25.1 to -24.9 | Y:6.9 to 10.8 | Z:16.7 to 25.7
+Rear Tower Spire Rib.003 | X:-27.7 to -24.9 | Y:6.9 to 9.7 | Z:16.7 to 25.7
+Rear Tower Spire Rib.004 | X:-28.8 to -24.9 | Y:6.9 to 7.1 | Z:16.7 to 25.7
+Rear Tower Spire Rib.005 | X:-27.7 to -24.9 | Y:4.3 to 7.1 | Z:16.7 to 25.7
+Rear Tower Spire Rib.006 | X:-25.1 to -24.9 | Y:3.2 to 7.1 | Z:16.7 to 25.7
+Rear Tower Spire Rib.007 | X:-25.1 to -22.3 | Y:4.3 to 7.1 | Z:16.7 to 25.7
+Rear Tower Finial | X:-25.1 to -24.9 | Y:6.9 to 7.1 | Z:25.7 to 28.2
+Hall Turret Shaft | X:-13.9 to -9.1 | Y:-10.4 to -5.6 | Z:-2.0 to 20.0
+Hall Turret Band | X:-14.2 to -8.8 | Y:-10.7 to -5.3 | Z:6.8 to 7.2
+Hall Turret Band.001 | X:-14.2 to -8.8 | Y:-10.7 to -5.3 | Z:13.8 to 14.2
+Hall Turret Corbel Taper | X:-14.6 to -8.4 | Y:-11.1 to -4.9 | Z:19.4 to 20.0
+Hall Turret Corbel | X:-14.6 to -8.4 | Y:-11.1 to -4.9 | Z:19.8 to 20.7
+Hall Turret Spire | X:-14.6 to -8.4 | Y:-11.1 to -4.9 | Z:20.6 to 29.6
+Hall Turret Spire Rib | X:-11.6 to -8.3 | Y:-8.1 to -7.9 | Z:20.7 to 29.7
+Hall Turret Spire Rib.001 | X:-11.6 to -9.2 | Y:-8.1 to -5.7 | Z:20.7 to 29.7
+Hall Turret Spire Rib.002 | X:-11.6 to -11.4 | Y:-8.1 to -4.8 | Z:20.7 to 29.7
+Hall Turret Spire Rib.003 | X:-13.8 to -11.4 | Y:-8.1 to -5.7 | Z:20.7 to 29.7
+Hall Turret Spire Rib.004 | X:-14.7 to -11.4 | Y:-8.1 to -7.9 | Z:20.7 to 29.7
+Hall Turret Spire Rib.005 | X:-13.8 to -11.4 | Y:-10.3 to -7.9 | Z:20.7 to 29.7
+Hall Turret Spire Rib.006 | X:-11.6 to -11.4 | Y:-11.2 to -7.9 | Z:20.7 to 29.7
+Hall Turret Spire Rib.007 | X:-11.6 to -9.2 | Y:-10.3 to -7.9 | Z:20.7 to 29.7
+Hall Turret Finial | X:-11.6 to -11.4 | Y:-8.1 to -7.9 | Z:29.7 to 32.2
+Outer Tower Shaft.001 | X:21.8 to 28.2 | Y:-10.2 to -3.8 | Z:-2.0 to 18.0
+Outer Tower Band.002 | X:21.5 to 28.5 | Y:-10.5 to -3.5 | Z:6.1 to 6.5
+Outer Tower Band.003 | X:21.5 to 28.5 | Y:-10.5 to -3.5 | Z:12.4 to 12.8
+Outer Tower Corbel Taper.001 | X:21.1 to 28.9 | Y:-10.9 to -3.1 | Z:17.4 to 18.0
+Outer Tower Corbel.001 | X:21.1 to 28.9 | Y:-10.9 to -3.1 | Z:17.8 to 18.7
+Outer Tower Spire.001 | X:21.1 to 28.9 | Y:-10.9 to -3.1 | Z:18.6 to 28.6
+Outer Tower Spire Rib.008 | X:24.9 to 29.0 | Y:-7.1 to -6.9 | Z:18.7 to 28.7
+Outer Tower Spire Rib.009 | X:24.9 to 27.9 | Y:-7.1 to -4.1 | Z:18.7 to 28.7
+Outer Tower Spire Rib.010 | X:24.9 to 25.1 | Y:-7.1 to -3.0 | Z:18.7 to 28.7
+Outer Tower Spire Rib.011 | X:22.1 to 25.1 | Y:-7.1 to -4.1 | Z:18.7 to 28.7
+Outer Tower Spire Rib.012 | X:21.0 to 25.1 | Y:-7.1 to -6.9 | Z:18.7 to 28.7
+Outer Tower Spire Rib.013 | X:22.1 to 25.1 | Y:-9.9 to -6.9 | Z:18.7 to 28.7
+Outer Tower Spire Rib.014 | X:24.9 to 25.1 | Y:-11.0 to -6.9 | Z:18.7 to 28.7
+Outer Tower Spire Rib.015 | X:24.9 to 27.9 | Y:-9.9 to -6.9 | Z:18.7 to 28.7
+Outer Tower Finial.001 | X:24.9 to 25.1 | Y:-7.1 to -6.9 | Z:28.7 to 31.2
+Rear Tower Shaft.001 | X:22.0 to 28.0 | Y:4.0 to 10.0 | Z:-2.0 to 16.0
+Rear Tower Band.002 | X:21.7 to 28.3 | Y:3.7 to 10.3 | Z:5.4 to 5.8
+Rear Tower Band.003 | X:21.7 to 28.3 | Y:3.7 to 10.3 | Z:11.0 to 11.4
+Rear Tower Corbel Taper.001 | X:21.3 to 28.7 | Y:3.3 to 10.7 | Z:15.4 to 16.0
+Rear Tower Corbel.001 | X:21.3 to 28.7 | Y:3.3 to 10.7 | Z:15.8 to 16.7
+Rear Tower Spire.001 | X:21.3 to 28.7 | Y:3.3 to 10.7 | Z:16.6 to 25.6
+Rear Tower Spire Rib.008 | X:24.9 to 28.8 | Y:6.9 to 7.1 | Z:16.7 to 25.7
+Rear Tower Spire Rib.009 | X:24.9 to 27.7 | Y:6.9 to 9.7 | Z:16.7 to 25.7
+Rear Tower Spire Rib.010 | X:24.9 to 25.1 | Y:6.9 to 10.8 | Z:16.7 to 25.7
+Rear Tower Spire Rib.011 | X:22.3 to 25.1 | Y:6.9 to 9.7 | Z:16.7 to 25.7
+Rear Tower Spire Rib.012 | X:21.2 to 25.1 | Y:6.9 to 7.1 | Z:16.7 to 25.7
+Rear Tower Spire Rib.013 | X:22.3 to 25.1 | Y:4.3 to 7.1 | Z:16.7 to 25.7
+Rear Tower Spire Rib.014 | X:24.9 to 25.1 | Y:3.2 to 7.1 | Z:16.7 to 25.7
+Rear Tower Spire Rib.015 | X:24.9 to 27.7 | Y:4.3 to 7.1 | Z:16.7 to 25.7
+Rear Tower Finial.001 | X:24.9 to 25.1 | Y:6.9 to 7.1 | Z:25.7 to 28.2
+Hall Turret Shaft.001 | X:9.1 to 13.9 | Y:-10.4 to -5.6 | Z:-2.0 to 20.0
+Hall Turret Band.002 | X:8.8 to 14.2 | Y:-10.7 to -5.3 | Z:6.8 to 7.2
+Hall Turret Band.003 | X:8.8 to 14.2 | Y:-10.7 to -5.3 | Z:13.8 to 14.2
+Hall Turret Corbel Taper.001 | X:8.4 to 14.6 | Y:-11.1 to -4.9 | Z:19.4 to 20.0
+Hall Turret Corbel.001 | X:8.4 to 14.6 | Y:-11.1 to -4.9 | Z:19.8 to 20.7
+Hall Turret Spire.001 | X:8.4 to 14.6 | Y:-11.1 to -4.9 | Z:20.6 to 29.6
+Hall Turret Spire Rib.008 | X:11.4 to 14.7 | Y:-8.1 to -7.9 | Z:20.7 to 29.7
+Hall Turret Spire Rib.009 | X:11.4 to 13.8 | Y:-8.1 to -5.7 | Z:20.7 to 29.7
+Hall Turret Spire Rib.010 | X:11.4 to 11.6 | Y:-8.1 to -4.8 | Z:20.7 to 29.7
+Hall Turret Spire Rib.011 | X:9.2 to 11.6 | Y:-8.1 to -5.7 | Z:20.7 to 29.7
+Hall Turret Spire Rib.012 | X:8.3 to 11.6 | Y:-8.1 to -7.9 | Z:20.7 to 29.7
+Hall Turret Spire Rib.013 | X:9.2 to 11.6 | Y:-10.3 to -7.9 | Z:20.7 to 29.7
+Hall Turret Spire Rib.014 | X:11.4 to 11.6 | Y:-11.2 to -7.9 | Z:20.7 to 29.7
+Hall Turret Spire Rib.015 | X:11.4 to 13.8 | Y:-10.3 to -7.9 | Z:20.7 to 29.7
+Hall Turret Finial.001 | X:11.4 to 11.6 | Y:-8.1 to -7.9 | Z:29.7 to 32.2
+Clock Tower | X:-4.5 to 4.5 | Y:2.5 to 11.5 | Z:0.0 to 34.0
+Tower Band | X:-4.8 to 4.8 | Y:2.2 to 11.8 | Z:11.8 to 12.2
+Tower Band.001 | X:-4.8 to 4.8 | Y:2.2 to 11.8 | Z:19.8 to 20.2
+Tower Band.002 | X:-4.8 to 4.8 | Y:2.2 to 11.8 | Z:27.8 to 28.2
+Tower Corbel | X:-5.2 to 5.2 | Y:1.8 to 12.2 | Z:34.0 to 35.2
+Tower Spire | X:-10.5 to 10.5 | Y:-3.5 to 17.5 | Z:35.2 to 51.2
+Tower Rod | X:-0.1 to 0.1 | Y:6.9 to 7.1 | Z:51.2 to 56.2
+Tower Pinnacle | X:-6.2 to -3.6 | Y:0.8 to 3.4 | Z:35.2 to 40.2
+Tower Pinnacle.001 | X:-6.2 to -3.6 | Y:10.6 to 13.2 | Z:35.2 to 40.2
+Tower Pinnacle.002 | X:3.6 to 6.2 | Y:0.8 to 3.4 | Z:35.2 to 40.2
+Tower Pinnacle.003 | X:3.6 to 6.2 | Y:10.6 to 13.2 | Z:35.2 to 40.2
+Clock Face | X:-2.4 to 2.4 | Y:2.2 to 2.5 | Z:28.1 to 32.9
+Clock Rim | X:-2.6 to 2.6 | Y:2.0 to 2.4 | Z:27.9 to 33.1
+Clock Tick | X:-0.1 to 0.1 | Y:2.1 to 2.2 | Z:32.3 to 32.7
+Clock Tick.001 | X:0.9 to 1.1 | Y:2.1 to 2.2 | Z:32.1 to 32.4
+Clock Tick.002 | X:1.6 to 1.9 | Y:2.1 to 2.2 | Z:31.4 to 31.6
+Clock Tick.003 | X:1.8 to 2.2 | Y:2.1 to 2.2 | Z:30.5 to 30.5
+Clock Tick.004 | X:1.6 to 1.9 | Y:2.1 to 2.2 | Z:29.4 to 29.6
+Clock Tick.005 | X:0.9 to 1.1 | Y:2.1 to 2.2 | Z:28.6 to 28.9
+Clock Tick.006 | X:-0.1 to 0.1 | Y:2.1 to 2.2 | Z:28.3 to 28.7
+Clock Tick.007 | X:-1.1 to -0.9 | Y:2.1 to 2.2 | Z:28.6 to 28.9
+Clock Tick.008 | X:-1.9 to -1.6 | Y:2.1 to 2.2 | Z:29.4 to 29.6
+Clock Tick.009 | X:-2.2 to -1.8 | Y:2.1 to 2.2 | Z:30.5 to 30.5
+Clock Tick.010 | X:-1.9 to -1.6 | Y:2.1 to 2.2 | Z:31.4 to 31.6
+Clock Tick.011 | X:-1.1 to -0.9 | Y:2.1 to 2.2 | Z:32.1 to 32.4
+Clock Minute Hand | X:-0.2 to 0.0 | Y:2.1 to 2.1 | Z:30.5 to 32.4
+Clock Hour Hand | X:-0.1 to 0.2 | Y:2.0 to 2.1 | Z:30.5 to 31.7
+
+========== END ==========
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
