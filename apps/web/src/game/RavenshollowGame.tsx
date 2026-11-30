@@ -1,6 +1,6 @@
 import { Component, Suspense, useEffect, useMemo, useRef, useState, type ErrorInfo, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { PointerLockControls, useGLTF, useProgress } from "@react-three/drei";
+import { useGLTF, useProgress } from "@react-three/drei";
 import * as THREE from "three";
 
 type GameProps = { onExit: () => void };
@@ -122,15 +122,16 @@ function CollisionRegistry({ meshes }: { meshes: THREE.Mesh[] }) {
 
 function InteractionEvidence({ onHover, onSelect }: { onHover: (evidence: Evidence | null) => void; onSelect: (evidence: Evidence) => void }) {
   const target = useRef<THREE.Object3D | null>(null);
+  const evidenceGroup = useRef<THREE.Group>(null);
   const hoveredId = useRef<string | null>(null);
-  const { camera, scene } = useThree();
+  const { camera } = useThree();
   const raycaster = useMemo(() => new THREE.Raycaster(), []);
   useFrame(() => {
     // Raycaster is intentionally reused each frame to avoid per-frame allocations.
     // oxlint-disable-next-line react/immutability
     raycaster.setFromCamera(new THREE.Vector2(0, 0), camera);
     // oxlint-disable-next-line react/immutability
-    const hits = raycaster.intersectObjects(scene.children, true);
+    const hits = evidenceGroup.current ? raycaster.intersectObjects(evidenceGroup.current.children, true) : [];
     const hit = hits.find((entry) => entry.object.userData.evidenceId) ?? null;
     target.current = hit?.object ?? null;
     const evidence = hit?.object.userData.evidence as Evidence | undefined;
@@ -150,12 +151,12 @@ function InteractionEvidence({ onHover, onSelect }: { onHover: (evidence: Eviden
     window.addEventListener("click", onClick);
     return () => window.removeEventListener("click", onClick);
   }, [onSelect]);
-  return <>
+  return <group ref={evidenceGroup}>
     {EVIDENCE.map((item) => <mesh key={item.id} position={item.position} userData={{ evidenceId: item.id, evidence: item }}>
       <sphereGeometry args={[0.075, 8, 8]} />
       <meshBasicMaterial color={item.color} />
     </mesh>)}
-  </>;
+  </group>;
 }
 
 function InspectionCard({ evidence, onClose }: { evidence: Evidence; onClose: () => void }) {
@@ -174,6 +175,7 @@ function FirstPersonMovement({ onRoomChange }: { onRoomChange: (inside: boolean)
   const inside = useRef(false);
   useEffect(() => {
     camera.position.set(0, 1.72, 20);
+    camera.rotation.order = "YXZ";
     camera.lookAt(0, 1.72, 0);
     const down = (event: KeyboardEvent) => {
       // Only accept gameplay input while the mouse is captured by the game.
@@ -193,11 +195,29 @@ function FirstPersonMovement({ onRoomChange }: { onRoomChange: (inside: boolean)
     };
     const up = (event: KeyboardEvent) => { keys.current[event.code] = false; };
     const clear = () => { keys.current = {}; };
-    window.addEventListener("keydown", down); window.addEventListener("keyup", up); window.addEventListener("blur", clear);
-    return () => { window.removeEventListener("keydown", down); window.removeEventListener("keyup", up); window.removeEventListener("blur", clear); };
+    const look = (event: MouseEvent) => {
+      if (document.pointerLockElement !== document.querySelector(".cz-game canvas")) return;
+      const sensitivity = 0.002;
+      camera.rotation.y -= event.movementX * sensitivity;
+      camera.rotation.x -= event.movementY * sensitivity;
+      camera.rotation.x = THREE.MathUtils.clamp(camera.rotation.x, -Math.PI / 2 + 0.02, Math.PI / 2 - 0.02);
+    };
+    const pointerLockChanged = () => { if (!document.pointerLockElement) clear(); };
+    window.addEventListener("keydown", down);
+    window.addEventListener("keyup", up);
+    window.addEventListener("blur", clear);
+    document.addEventListener("mousemove", look);
+    document.addEventListener("pointerlockchange", pointerLockChanged);
+    return () => {
+      window.removeEventListener("keydown", down);
+      window.removeEventListener("keyup", up);
+      window.removeEventListener("blur", clear);
+      document.removeEventListener("mousemove", look);
+      document.removeEventListener("pointerlockchange", pointerLockChanged);
+    };
   }, [camera, scene]);
   useFrame((_, dt) => {
-    // Movement is active only while PointerLockControls owns the mouse.
+    // Movement is active only while this canvas owns pointer lock.
     if (!document.pointerLockElement) return;
 
     const forward =
@@ -237,7 +257,9 @@ function FirstPersonMovement({ onRoomChange }: { onRoomChange: (inside: boolean)
     camera.position.x += movement.x * distance;
     camera.position.z += movement.z * distance;
 
-    const nowInside = camera.position.z < 12.5;
+    // Exported entrance: centered at X=0, around Z=-12.7 in game coordinates.
+    const atMainEntrance = Math.abs(camera.position.x) < 4.2 && camera.position.z < -8.2;
+    const nowInside = atMainEntrance || (inside.current && camera.position.z < -6.8);
     if (nowInside !== inside.current) {
       inside.current = nowInside;
       onRoomChange(nowInside);
@@ -275,7 +297,6 @@ function GameScene({ onRoomChange, inside, passageOpen, onHoverEvidence, onSelec
     <Suspense fallback={null}><WorldAssets inside={inside} passageOpen={passageOpen} /></Suspense>
     <InteractionEvidence onHover={onHoverEvidence} onSelect={onSelectEvidence} />
     <FirstPersonMovement onRoomChange={onRoomChange} />
-    <PointerLockControls />
   </>;
 }
 

@@ -73,23 +73,23 @@ function App() {
             className="primary-button"
             onClick={() => setPanel("briefing")}
           >
-            <span className="play-icon">â–¶</span>
+            <span className="play-icon">▶</span>
             <span>ENTER INVESTIGATION</span>
-            <span className="button-arrow">â†—</span>
+            <span className="button-arrow">↗</span>
           </button>
 
           <button
             className="secondary-button"
             onClick={() => setPanel("settings")}
           >
-            <span>âš™</span> SETTINGS
+            <span>⚙</span> SETTINGS
           </button>
 
           <button
             className="secondary-button"
             onClick={() => setPanel("about")}
           >
-            <span>â—ˆ</span> ABOUT
+            <span>◇</span> ABOUT
           </button>
         </div>
       </section>
@@ -104,14 +104,14 @@ function App() {
       </div>
 
       <footer className="bottom-bar">
-        <span>Â© 2026 CASE ZERO STUDIOS</span>
-        <span className="bottom-center">OBSERVE Â· INVESTIGATE Â· DEDUCE</span>
+        <span>© 2026 CASE ZERO STUDIOS</span>
+        <span className="bottom-center">OBSERVE · INVESTIGATE · DEDUCE</span>
         <span className="sound-control">
           <button
             onClick={() => setMuted(!muted)}
             aria-label="Toggle sound"
           >
-            {muted ? "â™ª OFF" : "â™ª ON"}
+            {muted ? "♪ OFF" : "♪ ON"}
           </button>
         </span>
       </footer>
@@ -127,7 +127,7 @@ function App() {
               onClick={() => setPanel(null)}
               aria-label="Close"
             >
-              Ã—
+              ×
             </button>
 
             {panel === "briefing" && (
@@ -152,12 +152,12 @@ function App() {
                 <button
                   className="primary-button modal-action"
                   onClick={() => {
-  setPanel(null);
-  setStarted(true);
-}}
+                    setPanel(null);
+                    setStarted(true);
+                  }}
                 >
                   <span>ACKNOWLEDGE BRIEFING</span>
-                  <span className="button-arrow">â†—</span>
+                  <span className="button-arrow">↗</span>
                 </button>
                 <small className="modal-note">
                   Explore Ravenshollow Estate, inspect evidence and uncover why Alexander Voss disappeared.
