@@ -171,22 +171,17 @@ function InspectionCard({ evidence, onClose }: { evidence: Evidence; onClose: ()
 function FirstPersonMovement({ onRoomChange }: { onRoomChange: (inside: boolean) => void }) {
   const { camera, scene } = useThree();
   const keys = useRef<Record<string, boolean>>({});
-  const direction = useMemo(() => new THREE.Vector3(), []);
   const inside = useRef(false);
+
   useEffect(() => {
     camera.position.set(0, 1.72, 20);
     camera.rotation.order = "YXZ";
     camera.lookAt(0, 1.72, 0);
+
     const down = (event: KeyboardEvent) => {
-      // Accept keyboard movement even if the browser refuses pointer lock.
-      const movementKeys = [
-        "KeyW", "KeyA", "KeyS", "KeyD",
-        "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight",
-      ];
+      const movementKeys = ["KeyW", "KeyA", "KeyS", "KeyD", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"];
       if (movementKeys.includes(event.code)) event.preventDefault();
-
       keys.current[event.code] = true;
-
       if (event.code === "KeyF" && !event.repeat) {
         scene.userData.czFlashlight = !scene.userData.czFlashlight;
       }
@@ -195,72 +190,62 @@ function FirstPersonMovement({ onRoomChange }: { onRoomChange: (inside: boolean)
     const clear = () => { keys.current = {}; };
     const look = (event: MouseEvent) => {
       if (document.pointerLockElement !== document.querySelector(".cz-game canvas")) return;
-      const sensitivity = 0.002;
-      camera.rotation.y -= event.movementX * sensitivity;
-      camera.rotation.x -= event.movementY * sensitivity;
+      camera.rotation.y -= event.movementX * 0.002;
+      camera.rotation.x -= event.movementY * 0.002;
       camera.rotation.x = THREE.MathUtils.clamp(camera.rotation.x, -Math.PI / 2 + 0.02, Math.PI / 2 - 0.02);
     };
     const pointerLockChanged = () => { if (!document.pointerLockElement) clear(); };
-    window.addEventListener("keydown", down);
+
+    window.addEventListener("keydown", down, { passive: false });
     window.addEventListener("keyup", up);
     window.addEventListener("blur", clear);
     document.addEventListener("mousemove", look);
     document.addEventListener("pointerlockchange", pointerLockChanged);
+
+    // Drive movement from an explicit animation loop instead of relying on
+    // the R3F frame callback. This keeps keyboard movement independent of
+    // scene render scheduling and makes the camera update deterministic.
+    let frame = 0;
+    let previousTime = 0;
+    const move = (time: number) => {
+      const dt = previousTime ? Math.min((time - previousTime) / 1000, 0.05) : 0;
+      previousTime = time;
+
+      const forward = Number(keys.current.KeyW || keys.current.ArrowUp) - Number(keys.current.KeyS || keys.current.ArrowDown);
+      const side = Number(keys.current.KeyD || keys.current.ArrowRight) - Number(keys.current.KeyA || keys.current.ArrowLeft);
+      if (dt > 0 && (forward || side)) {
+        const yaw = camera.rotation.y;
+        const forwardX = -Math.sin(yaw);
+        const forwardZ = -Math.cos(yaw);
+        const rightX = Math.cos(yaw);
+        const rightZ = -Math.sin(yaw);
+        const length = Math.hypot(forward * forwardX + side * rightX, forward * forwardZ + side * rightZ) || 1;
+        const sprinting = keys.current.ShiftLeft || keys.current.ShiftRight;
+        const distance = (sprinting ? 5.2 : 3.1) * dt;
+        camera.position.x += ((forward * forwardX + side * rightX) / length) * distance;
+        camera.position.z += ((forward * forwardZ + side * rightZ) / length) * distance;
+
+        const atMainEntrance = Math.abs(camera.position.x) < 4.2 && camera.position.z < -8.2;
+        const nowInside = atMainEntrance || (inside.current && camera.position.z < -6.8);
+        if (nowInside !== inside.current) {
+          inside.current = nowInside;
+          onRoomChange(nowInside);
+        }
+      }
+      frame = window.requestAnimationFrame(move);
+    };
+    frame = window.requestAnimationFrame(move);
+
     return () => {
+      window.cancelAnimationFrame(frame);
       window.removeEventListener("keydown", down);
       window.removeEventListener("keyup", up);
       window.removeEventListener("blur", clear);
       document.removeEventListener("mousemove", look);
       document.removeEventListener("pointerlockchange", pointerLockChanged);
     };
-  }, [camera, scene]);
-  useFrame((_, dt) => {
-    // Keyboard movement remains available when pointer lock is unavailable.
-    const forward =
-      Number(keys.current.KeyW || keys.current.ArrowUp) -
-      Number(keys.current.KeyS || keys.current.ArrowDown);
-    const side =
-      Number(keys.current.KeyD || keys.current.ArrowRight) -
-      Number(keys.current.KeyA || keys.current.ArrowLeft);
+  }, [camera, scene, onRoomChange]);
 
-    if (!forward && !side) return;
-
-    // Get the camera's horizontal forward direction.
-    // oxlint-disable-next-line react/immutability
-    camera.getWorldDirection(direction);
-    direction.y = 0;
-    if (direction.lengthSq() === 0) return;
-    direction.normalize();
-
-    const right = new THREE.Vector3()
-      .crossVectors(direction, camera.up)
-      .normalize();
-
-    const movement = direction
-      .clone()
-      .multiplyScalar(forward)
-      .addScaledVector(right, side);
-
-    if (movement.lengthSq() === 0) return;
-    movement.normalize();
-
-    const sprinting = keys.current.ShiftLeft || keys.current.ShiftRight;
-    const speed = sprinting ? 5.2 : 3.1;
-    const distance = speed * Math.min(dt, 0.05);
-
-    // Temporary diagnostic mode: bypass the previous raycast collision checks.
-    // Those checks included hidden environment meshes and could trap the player.
-    camera.position.x += movement.x * distance;
-    camera.position.z += movement.z * distance;
-
-    // Exported entrance: centered at X=0, around Z=-12.7 in game coordinates.
-    const atMainEntrance = Math.abs(camera.position.x) < 4.2 && camera.position.z < -8.2;
-    const nowInside = atMainEntrance || (inside.current && camera.position.z < -6.8);
-    if (nowInside !== inside.current) {
-      inside.current = nowInside;
-      onRoomChange(nowInside);
-    }
-  });
   return null;
 }
 
