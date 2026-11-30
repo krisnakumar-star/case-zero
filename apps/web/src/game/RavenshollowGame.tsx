@@ -310,6 +310,7 @@ class GameErrorBoundary extends Component<GameErrorBoundaryProps, GameErrorBound
 export default function RavenshollowGame({ onExit }: GameProps) {
   const { progress, active, errors } = useProgress();
   const [locked, setLocked] = useState(false);
+  const [controlsStarted, setControlsStarted] = useState(false);
   const [inside, setInside] = useState(false);
   const [passageOpen, setPassageOpen] = useState(false);
   const [hoveredEvidence, setHoveredEvidence] = useState<Evidence | null>(null);
@@ -334,9 +335,9 @@ export default function RavenshollowGame({ onExit }: GameProps) {
     </GameErrorBoundary>
     <div className="cz-game-hud"><div className="cz-game-brand"><strong>CASE ZERO</strong><span>CASE 001 · THE LAST GUEST</span></div><button className="cz-exit" onClick={onExit}>RETURN TO MENU</button></div>
     <div className="cz-location"><strong>{inside ? "RAVENSHOLLOW ESTATE · INTERIOR" : "RAVENSHOLLOW ESTATE · GROUNDS"}</strong><span>11:47 PM · BLACKOUT: 73 SECONDS</span></div>
-    {!error && !loading && !locked && <button className="cz-start" onClick={() => { const canvas = document.querySelector(".cz-game canvas") as HTMLCanvasElement | null; canvas?.focus(); canvas?.requestPointerLock(); }}>ENTER THE ESTATE<small>CLICK TO CAPTURE MOUSE · WASD TO MOVE · SHIFT TO SPRINT · F FLASHLIGHT · ESC TO RELEASE</small></button>}
+    {!error && !loading && !controlsStarted && <button className="cz-start" onClick={() => { setControlsStarted(true); const canvas = document.querySelector(".cz-game canvas") as HTMLCanvasElement | null; canvas?.focus(); try { const lockResult = canvas?.requestPointerLock(); if (lockResult && typeof lockResult.catch === "function") void lockResult.catch(() => setLocked(false)); } catch { setLocked(false); } }}>ENTER THE ESTATE<small>WASD TO MOVE · SHIFT TO SPRINT · F FLASHLIGHT · ESC TO RELEASE MOUSE</small></button>}
     {loading && !error && <LoadingScreen />}{error && <div className="cz-error"><strong>ENVIRONMENT COULD NOT LOAD</strong><p>{error}</p></div>}
-    {locked && <><div className="cz-crosshair" aria-hidden="true"><span /></div><div className="cz-interact-hint">LOOK AT EVIDENCE · CLICK TO INSPECT</div></>}
+    {controlsStarted && <><div className="cz-crosshair" aria-hidden="true"><span /></div><div className="cz-interact-hint">LOOK AT EVIDENCE · CLICK TO INSPECT</div></>}
     {hoveredEvidence && !selectedEvidence && <div className="cz-inspect-prompt">{hoveredEvidence.id} · CLICK TO INSPECT · {hoveredEvidence.title}</div>}
     {selectedEvidence && <InspectionCard evidence={selectedEvidence} onClose={() => setSelectedEvidence(null)} />}
     <style>{`
