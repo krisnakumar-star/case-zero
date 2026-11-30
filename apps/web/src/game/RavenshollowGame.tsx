@@ -178,9 +178,7 @@ function FirstPersonMovement({ onRoomChange }: { onRoomChange: (inside: boolean)
     camera.rotation.order = "YXZ";
     camera.lookAt(0, 1.72, 0);
     const down = (event: KeyboardEvent) => {
-      // Only accept gameplay input while the mouse is captured by the game.
-      if (!document.pointerLockElement) return;
-
+      // Accept keyboard movement even if the browser refuses pointer lock.
       const movementKeys = [
         "KeyW", "KeyA", "KeyS", "KeyD",
         "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight",
@@ -217,9 +215,7 @@ function FirstPersonMovement({ onRoomChange }: { onRoomChange: (inside: boolean)
     };
   }, [camera, scene]);
   useFrame((_, dt) => {
-    // Movement is active only while this canvas owns pointer lock.
-    if (!document.pointerLockElement) return;
-
+    // Keyboard movement remains available when pointer lock is unavailable.
     const forward =
       Number(keys.current.KeyW || keys.current.ArrowUp) -
       Number(keys.current.KeyS || keys.current.ArrowDown);
@@ -353,7 +349,7 @@ export default function RavenshollowGame({ onExit }: GameProps) {
     </GameErrorBoundary>
     <div className="cz-game-hud"><div className="cz-game-brand"><strong>CASE ZERO</strong><span>CASE 001 · THE LAST GUEST</span></div><button className="cz-exit" onClick={onExit}>RETURN TO MENU</button></div>
     <div className="cz-location"><strong>{inside ? "RAVENSHOLLOW ESTATE · INTERIOR" : "RAVENSHOLLOW ESTATE · GROUNDS"}</strong><span>11:47 PM · BLACKOUT: 73 SECONDS</span></div>
-    {!error && !loading && !locked && <button className="cz-start" onClick={() => document.querySelector(".cz-game canvas")?.requestPointerLock()}>ENTER THE ESTATE<small>CLICK TO CAPTURE MOUSE · WASD TO MOVE · SHIFT TO SPRINT · F FLASHLIGHT · ESC TO RELEASE</small></button>}
+    {!error && !loading && !locked && <button className="cz-start" onClick={() => { const canvas = document.querySelector(".cz-game canvas") as HTMLCanvasElement | null; canvas?.focus(); canvas?.requestPointerLock(); }}>ENTER THE ESTATE<small>CLICK TO CAPTURE MOUSE · WASD TO MOVE · SHIFT TO SPRINT · F FLASHLIGHT · ESC TO RELEASE</small></button>}
     {loading && !error && <LoadingScreen />}{error && <div className="cz-error"><strong>ENVIRONMENT COULD NOT LOAD</strong><p>{error}</p></div>}
     {locked && <><div className="cz-crosshair" aria-hidden="true"><span /></div><div className="cz-interact-hint">LOOK AT EVIDENCE · CLICK TO INSPECT</div></>}
     {hoveredEvidence && !selectedEvidence && <div className="cz-inspect-prompt">{hoveredEvidence.id} · CLICK TO INSPECT · {hoveredEvidence.title}</div>}
